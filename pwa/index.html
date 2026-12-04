@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auditoría UTESA</title>
+<meta name="theme-color" content="#0b6b3a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header>
+  <img src="icons/icon-192.png" alt="" width="44" height="44">
+  <div><h1>Auditoría de Equipos</h1><p id="recintoActual">UTESA</p></div>
+  <button id="btnInstalar" class="sec" hidden>Instalar</button>
+</header>
+
+<main>
+  <p id="aviso" role="status" hidden></p>
+
+  <section class="card">
+    <h2>1. Leer el equipo</h2>
+    <p>Ejecute <b>auditar.bat</b> (recolector) en esta computadora; la aplicación se abrirá con los datos cargados.</p>
+    <details>
+      <summary>¿No se cargaron los datos?</summary>
+      <p>Importe el archivo <b>auditoria-EQUIPO.json</b> que el recolector dejó en el Escritorio.</p>
+      <input type="file" id="archivo" accept=".json,application/json">
+    </details>
+    <p id="fechaLectura" class="nota">Sin lectura del recolector.</p>
+  </section>
+
+  <form id="formulario" class="card">
+    <h2>2. Revisar y guardar</h2>
+    <div class="grid">
+      <label>Nombre de la computadora<input name="nombre" required></label>
+      <label>MAC address<input name="mac" required placeholder="AA:BB:CC:DD:EE:FF" pattern="([0-9A-Fa-f]{2}[:\-]){5}[0-9A-Fa-f]{2}"></label>
+      <label class="ancho">Procesador<input name="procesador" required></label>
+      <label>RAM total<input name="ramTotal" required placeholder="16 GB"></label>
+      <label>Cantidad de DIMM<input name="dimms" type="number" min="0" max="64" required></label>
+      <label>Disco: espacio total<input name="discoTotal" required placeholder="512 GB"></label>
+      <label>Disco: tecnología<input name="discoTecnologia" required list="discos" placeholder="SSD NVMe"></label>
+      <label>Monitor: dimensiones<input name="monitorDim" required placeholder='23.8" (53 x 30 cm)'></label>
+      <label>Monitor: tipo
+        <select name="monitorTipo" required>
+          <option value="">Seleccione…</option>
+          <option>LED</option><option>LCD</option><option>IPS</option><option>OLED</option><option>CRT</option>
+        </select>
+      </label>
+      <label>Conexión del monitor<input name="monitorConexion"></label>
+      <label>Número de serie<input name="serie"></label>
+      <label class="ancho">Ubicación<input name="ubicacion" required placeholder="Ej.: Edificio A, Laboratorio 3, PC 12"></label>
+    </div>
+    <datalist id="discos"><option>SSD NVMe</option><option>SSD SATA</option><option>HDD</option><option>eMMC</option></datalist>
+    <button id="btnGuardar" type="submit">Guardar en Google Sheets</button>
+    <p id="estado" class="nota"></p>
+  </form>
+</main>
+
+<dialog id="dlgRecinto">
+  <form id="formRecinto">
+    <h2>Bienvenido</h2>
+    <label>¿A cuál recinto de UTESA pertenece este equipo?
+      <select id="selRecinto" required><option value="">Seleccione un recinto…</option></select>
+    </label>
+    <p class="nota">Solo se preguntará esta vez.</p>
+    <button type="submit">Confirmar</button>
+  </form>
+</dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
